@@ -11,6 +11,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/billing")
@@ -106,6 +107,12 @@ public class BillingController {
     @GetMapping("/pending/total")
     public Double getTotalPendingAmount() {
         return billingService.getTotalPendingAmount();
+    }
+
+    @PreAuthorize("hasAnyRole('ADMIN', 'BILLING_STAFF')")
+    @GetMapping("/top-selling")
+    public List<Map<String, Object>> getTopSellingProducts() {
+        return billingService.getTopSellingProducts();
     }
 
 }

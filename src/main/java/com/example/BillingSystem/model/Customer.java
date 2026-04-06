@@ -1,6 +1,5 @@
 package com.example.BillingSystem.model;
 
-
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -19,9 +18,12 @@ public class Customer {
 
     private String address;
 
-    @Column(nullable = false, columnDefinition = "DOUBLE DEFAULT 0.0")
+    @Column(nullable = false)
     private Double loyaltyPoints = 0.0;
 
-    @Column(nullable = false, columnDefinition = "DOUBLE DEFAULT 0.0")
+    @Column(nullable = false)
     private Double totalSpent = 0.0;
+
+    @Column(nullable = false)
+    private Integer totalBills = 0;
 }

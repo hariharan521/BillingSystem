@@ -12,6 +12,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Service
@@ -42,6 +43,17 @@ public class DashboardService {
         dashboard.put("DailySales",billingService.getDailySales());
         dashboard.put("MonthlySales" , billingService.getMonthlySales());
         dashboard.put("YearlySales",billingService.getYearlySales(year));
+
+        List<Bill> allBills = billRepository.findAll();
+        dashboard.put("totalBillsCount", allBills.size());
+        dashboard.put("paidBillsCount", allBills.stream()
+                .filter(b -> b.getPaymentStatus().name().equals("PAID"))
+                .count());
+
+// Top selling products
+        dashboard.put("topSellingProducts",
+                billRepository.getTopSellingProducts());
+
 
         // ── Profit & Loss ──
         Map<String, Double> monthlyPL = profitLossService

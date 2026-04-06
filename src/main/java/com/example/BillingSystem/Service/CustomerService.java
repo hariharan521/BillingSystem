@@ -77,7 +77,7 @@ public class CustomerService {
         history.put("loyaltyPoints", customer.getLoyaltyPoints());
 
         // Pending amount
-        double pendingAmount = bills.stream()
+        Double pendingAmount = bills.stream()
                 .mapToDouble(b -> b.getPendingAmount() != null
                         ? b.getPendingAmount() : 0.0)
                 .sum();

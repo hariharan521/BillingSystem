@@ -11,6 +11,12 @@ import java.util.List;
 @Data
 public class BillRequest {
 
+    @JsonProperty("customerPhone")
+    private String customerPhone;
+
+    @JsonProperty("customerName")
+    private String customerName;
+
     @JsonProperty("customerId")
     private Long custmerId;
 
